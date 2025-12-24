@@ -1,0 +1,28 @@
+:root{ --bg:#f7f9f7; --card:#ffffff; --accent:#0b5f3b; --muted:#666 }
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Naskh Arabic',sans-serif}
+body{margin:0;background:var(--bg);color:#111}
+.app{display:flex;min-height:100vh}
+.sidebar{width:0;display:none}
+.main{flex:1;padding:12px}
+.header{display:flex;justify-content:space-between;align-items:center}
+.control-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.card{background:var(--card);padding:10px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.bigVal{font-size:1.6rem;font-weight:700}
+.gensetCard .oilIndicator{height:14px;border-radius:8px;margin-top:8px;background:linear-gradient(90deg,#0f0,#ff0,#f00)}
+.pages .page{display:none}
+.pages .page.active{display:block}
+.tabs{position:fixed;right:0;left:0;bottom:0;background:#fff;border-top:1px solid #eee;padding:6px 8px;display:flex;gap:6px;justify-content:space-around}
+.tab{background:transparent;border:none;padding:10px;border-radius:8px}
+.tab.active{background:var(--accent);color:#fff}
+.btn{padding:8px 10px;border-radius:6px;border:1px solid #ccc;background:#fff;cursor:pointer}
+.btn.primary{background:var(--accent);color:#fff;border-color:transparent}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.checkboxRow input[type="checkbox"]{margin-left:6px}
+.sumControls{display:flex;gap:8px;margin-top:8px}
+.formActions{margin-top:12px}
+@media(min-width:800px){
+  .app{flex-direction:row}
+  .sidebar{display:block;width:220px}
+  .tabs{position:fixed;left:0;top:60px;bottom:0;width:180px;display:flex;flex-direction:column;padding:12px}
+  .tabs .tab{justify-content:flex-start}
+}

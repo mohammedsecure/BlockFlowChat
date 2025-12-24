@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Block Flow — PWA</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b5f3b">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <aside id="sidebar" class="sidebar" aria-hidden="false"></aside>
+
+    <main class="main">
+      <header class="header">
+        <h1>Block Flow</h1>
+        <div id="dateDisplay" class="dateDisplay"></div>
+      </header>
+
+      <section id="pages" class="pages">
+        <!-- Control Panel -->
+        <article id="controlPanel" class="page active">
+          <h2>لوحة التحكم</h2>
+          <div class="control-grid">
+            <div class="card">
+              <label>Remain cement bag</label>
+              <div id="remainCement" class="bigVal">0</div>
+            </div>
+            <div class="card">
+              <label>last quarry track</label>
+              <div id="lastQuarry" class="bigVal">—</div>
+            </div>
+            <div class="card">
+              <label>last stone track</label>
+              <div id="lastStone" class="bigVal">—</div>
+            </div>
+            <div class="card gensetCard">
+              <label>genset Hours</label>
+              <div class="gensetRow">
+                <div>منذ أخر تعبئة مازوت: <span id="gensetDiesel">0</span> h</div>
+                <div>منذ أخر تبديل زيت: <span id="gensetOil">0</span> h</div>
+              </div>
+              <div id="oilIndicator" class="oilIndicator"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- End Day -->
+        <article id="endDay" class="page">
+          <h2>End Day</h2>
+          <div class="endTop">
+            <label for="dayPicker">التاريخ</label>
+            <input type="date" id="dayPicker">
+            <button id="editDayBtn" class="btn small">تعديل</button>
+          </div>
+
+          <form id="endDayForm">
+            <section class="card">
+              <h3>شراء خامات</h3>
+              <div class="row">
+                <label>buy quarry track</label>
+                <input type="number" step="1" min="0" id="buyQuarry">
+              </div>
+              <div class="row">
+                <label>buy stone track</label>
+                <input type="number" step="1" min="0" id="buyStone">
+              </div>
+              <div class="row">
+                <label>cement bag used this day</label>
+                <input type="number" step="0.1" min="0" id="usedCement">
+              </div>
+              <div class="row checkboxRow">
+                <label><input type="checkbox" id="buyCementChk"> buy cement bag</label>
+                <input type="number" step="1" min="0" id="boughtCement" disabled>
+              </div>
+            </section>
+
+            <section class="card">
+              <h3>مولدة (Genset)</h3>
+              <div class="row">
+                <label>genset run hours (regular)</label>
+                <input type="number" step="0.1" min="0" id="gensetHours">
+              </div>
+              <div class="row checkboxRow">
+                <label><input type="checkbox" id="buyDieselChk"> buy new diesel</label>
+                <input type="number" step="0.1" min="0" id="dieselLiters" disabled placeholder="لتر">
+                <input type="number" step="0.1" min="0" id="dieselNewHours" disabled placeholder="ساعات بعد التعبئة">
+              </div>
+              <div class="row checkboxRow">
+                <label><input type="checkbox" id="newOilChk"> new Oil for genset</label>
+              </div>
+            </section>
+
+            <section class="card">
+              <h3>Sum Good Blocks</h3>
+              <div class="row">
+                <label>choose Block size</label>
+                <select id="blockSize">
+                  <option value="4">4in</option>
+                  <option value="6">6in</option>
+                  <option value="8">8in</option>
+                </select>
+              </div>
+              <div class="row">
+                <label>pallet size (auto)</label>
+                <input type="number" id="palletSize" readonly>
+              </div>
+              <div class="row">
+                <label>input number</label>
+                <input type="number" id="blockInput" step="1" min="0">
+                <button id="addToSum" type="button" class="btn">+</button>
+              </div>
+              <div class="row">
+                <label>out sum</label>
+                <div id="outSum" class="bigVal">0</div>
+              </div>
+              <div class="row">
+                <label>choose block type</label>
+                <select id="blockType">
+                  <option value="bad">Bad</option>
+                  <option value="good">Good</option>
+                </select>
+              </div>
+              <div class="sumControls">
+                <button id="endSum" type="button" class="btn">END SUM</button>
+                <button id="undoSum" type="button" class="btn">undo sum</button>
+                <button id="restartSum" type="button" class="btn">restart</button>
+              </div>
+            </section>
+
+            <div class="formActions">
+              <button id="saveDay" type="button" class="btn primary">END DAY BUTTON</button>
+            </div>
+          </form>
+        </article>
+
+        <!-- Sitting -->
+        <article id="sitting" class="page">
+          <h2>Sitting</h2>
+          <div class="settings">
+            <div class="row exportRow">
+              <button id="exportAll" class="btn">Export</button>
+              <button id="exportDay" class="btn">Export this DAY</button>
+              <button id="exportWeek" class="btn">Export this week</button>
+              <button id="exportMonth" class="btn">Export this month</button>
+            </div>
+            <div class="row importRow">
+              <input type="file" id="importFiles" multiple>
+              <button id="importBtn" class="btn">Import</button>
+            </div>
+            <div class="row">
+              <button id="printBtn" class="btn">Print</button>
+            </div>
+            <div class="row">
+              <label><input type="checkbox" id="autoWeeklyExport"> تصدير تلقائي أسبوعي</label>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <nav id="tabs" class="tabs">
+      <button data-target="controlPanel" class="tab active">لوحة التحكم</button>
+      <button data-target="endDay" class="tab">End Day</button>
+      <button data-target="sitting" class="tab">Sitting</button>
+    </nav>
+  </div>
+
+  <script src="utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
